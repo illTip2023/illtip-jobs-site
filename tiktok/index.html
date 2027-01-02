@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Connect TikTok – i'llTip</title><link rel="icon" href="/favicon.png">
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f5f7fb;color:#12203a;margin:0}
+.w{max-width:620px;margin:48px auto;padding:0 20px}.c{background:#fff;border-radius:16px;padding:28px;box-shadow:0 2px 12px #0b1e4b14}
+h1{font-size:24px;margin:12px 0}p,li{line-height:1.55}.b{display:inline-block;background:#fe2c55;color:#fff;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:600;margin:8px 8px 0 0}
+.b.s{background:#2c4364}.m{color:#5b6b85;font-size:14px}img{height:44px}</style></head><body><div class="w"><div class="c">
+<img src="/logo.png" alt="i'llTip"><h1>Connect i'llTip's TikTok account</h1>
+<p>This admin page links the official i'llTip TikTok account to our posting tool, so i'llTip can publish its own videos (job alerts, career tips and app tutorials) to that account.</p>
+<ul><li><b>Login Kit (user.info.basic):</b> we read the account's name and avatar to confirm the right account is connected.</li>
+<li><b>Content Posting API (video.publish, video.upload):</b> we post i'llTip videos with a caption to this one account, or send them to its inbox as drafts.</li></ul>
+<p>We never post for anyone else or read other people's content.</p>
+<a class="b" id="live" href="#">Connect TikTok</a><a class="b s" id="sbx" href="#">Connect (sandbox test)</a>
+<p class="m">You'll be sent to TikTok to log in and approve, then brought back here.</p></div></div>
+<script>
+const R='https://jobs.illtip.com/tiktok/callback/',S='user.info.basic,video.publish,video.upload';
+function go(k,env){const st=env+'-'+Math.random().toString(36).slice(2);try{sessionStorage.setItem('tt_state',st)}catch(e){}
+location.href='https://www.tiktok.com/v2/auth/authorize/?'+new URLSearchParams({client_key:k,scope:S,response_type:'code',redirect_uri:R,state:st});}
+document.getElementById('live').onclick=e=>{e.preventDefault();go('awo4pplm8w7owkur','live')};
+document.getElementById('sbx').onclick=e=>{e.preventDefault();go('sbawim1cylu24woj0r','sandbox')};
+</script></body></html>
